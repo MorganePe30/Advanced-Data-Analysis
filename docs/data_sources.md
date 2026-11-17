@@ -13,4 +13,4 @@ All series are downloaded from FRED (Federal Reserve Bank of St. Louis).
 
 Download date: to be filled in.
 
-Licence: the FRED pages for the FHFA and BEA series say "public domain: citation requested". Licence of the CPI series: to be checked.
+Licence: the FRED pages of these series carry the tag "Public Domain: Citation Requested". Full citations are given in the paper's references.
