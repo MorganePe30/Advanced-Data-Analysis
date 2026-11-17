@@ -1,0 +1,4 @@
+Download date of hpi_states.csv, income_states.csv and cpi_quarterly.csv: 2026-10-12
+Source: FRED (https://fred.stlouisfed.org), series <ST>STHPI, <ST>PCPI and CPIAUCSL.
+cpi_quarterly.csv is the monthly CPIAUCSL averaged by quarter (done at download time).
+USSTHPI (US house price index): not downloaded yet. FRED returned HTTP 403 on 2026-11-17.
