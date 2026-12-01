@@ -169,3 +169,43 @@ def lasso_cross_section(table, cycles, features, n_splits=5, seed=0):
                      "r2_oos": float(1 - ((yt - pred) ** 2).sum() / (yt ** 2).sum())})
         coefs[f"{a}->{b}"] = dict(zip(features, model.coef_.round(4)))
     return pd.DataFrame(rows), pd.DataFrame(coefs)
+
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.model_selection import GridSearchCV
+from sklearn.tree import DecisionTreeRegressor
+
+NONLINEAR = {
+    "decision tree": (DecisionTreeRegressor(random_state=0),
+                      {"max_depth": [2, 3, 4], "min_samples_leaf": [50, 100, 200]}),
+    "random forest": (RandomForestRegressor(n_estimators=200, random_state=0, n_jobs=-1),
+                      {"max_depth": [3, 5], "min_samples_leaf": [50, 100]}),
+    "gradient boosting": (GradientBoostingRegressor(random_state=0),
+                          {"max_depth": [1, 2], "n_estimators": [50, 150], "learning_rate": [0.05, 0.1]}),
+}
+
+
+def nonlinear_cross_section(table, cycles, features, n_splits=5):
+    """Tree models on data measured relative to the cross-state mean at each date.
+
+    Hyperparameters chosen by cross-validation grouped by state on the training cycle only.
+    rmse_gain > 0: the model beats the naive prediction (zero).
+    """
+    demeaned = demean_by_date(table, ["target"] + features)
+    parts = split_cycles(demeaned, cycles)
+    names = list(parts)
+    rows, importances = [], {}
+    for a, b in [(names[0], names[1]), (names[1], names[0])]:
+        train, test = parts[a], parts[b]
+        cv = list(GroupKFold(n_splits=n_splits).split(train[features].values, groups=train["state"].values))
+        yt = test["target"].values
+        rmse_naive = float(np.sqrt((yt ** 2).mean()))
+        for label, (model, grid) in NONLINEAR.items():
+            search = GridSearchCV(model, grid, cv=cv, scoring="neg_root_mean_squared_error")
+            search.fit(train[features].values, train["target"].values)
+            pred = search.predict(test[features].values)
+            rmse_model = float(np.sqrt(((yt - pred) ** 2).mean()))
+            rows.append({"direction": f"{a}->{b}", "model": label, "best_params": str(search.best_params_),
+                         "rmse_naive": rmse_naive, "rmse_gain": rmse_naive - rmse_model,
+                         "r2_oos": float(1 - ((yt - pred) ** 2).sum() / (yt ** 2).sum())})
+            importances[(f"{a}->{b}", label)] = dict(zip(features, search.best_estimator_.feature_importances_.round(3)))
+    return pd.DataFrame(rows), pd.DataFrame(importances)
