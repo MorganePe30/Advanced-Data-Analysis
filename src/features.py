@@ -99,3 +99,32 @@ def make_table_us(hpi, income, cpi, us_hpi, past_q=20, future_q=8, lag_years=2, 
         raise ValueError("The national series does not cover every quarter.")
     relative = relative_to_country(past, us_real / us_real.shift(past_q) - 1)
     return build_table(future, past, gap, relative)
+
+import numpy as np
+
+
+def max_drawdown_ahead(real, quarters=12):
+    """Worst peak-to-trough change within the next `quarters` quarters, for each date and state.
+
+    For a date t, look at the path from t to t+quarters and take the lowest value of price / running maximum - 1.
+    Zero means the price never fell below an earlier high within the window.
+    """
+    values = real.values
+    out = np.full(values.shape, np.nan)
+    for i in range(len(values) - quarters):
+        path = values[i:i + quarters + 1]
+        running_max = np.maximum.accumulate(path, axis=0)
+        out[i] = (path / running_max - 1).min(axis=0)
+    return pd.DataFrame(out, index=real.index, columns=real.columns)
+
+
+def make_table_drawdown(hpi, income, cpi, past_q=20, horizon_q=12, lag_years=2, start=START):
+    """Same table as make_table, but the target is the worst peak-to-trough fall within the horizon."""
+    prices = real_prices(hpi, cpi, start=start)
+    past = past_change(prices, past_q)
+    target = max_drawdown_ahead(prices, horizon_q)
+    known = real_income(known_income(income, prices.index, lag_years), cpi)
+    gap = price_minus_income(past, income_change(known, past_q))
+    national = prices.mean(axis=1)
+    relative = relative_to_country(past, national / national.shift(past_q) - 1)
+    return build_table(target, past, gap, relative)
