@@ -11,6 +11,8 @@ All series are downloaded from FRED (Federal Reserve Bank of St. Louis).
 
 `<ST>` is the two-letter state code (e.g. `CA` for California).
 
-Download date: 2026-10-12 (hpi_states.csv, income_states.csv, cpi_quarterly.csv). USSTHPI (national house price index) not downloaded yet: FRED returned HTTP 403 on 2026-11-17.
+Download dates:
+- `hpi_states.csv`, `income_states.csv`, `cpi_quarterly.csv`: 2026-10-12.
+- `hpi_us.csv` (`USSTHPI`): 2026-12-01. FRED had returned HTTP 403 on 2026-11-17 and answered again on 2026-12-01. This series is used only as a robustness check for feature 3; the main specification uses the simple average of the state series.
 
 Licence: the FRED pages of these series carry the tag "Public Domain: Citation Requested". Full citations are given in the paper's references.

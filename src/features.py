@@ -82,3 +82,20 @@ def make_table(hpi, income, cpi, past_q=20, future_q=8, real=True, lag_years=2,
     national = prices.mean(axis=1)
     relative = relative_to_country(past, national / national.shift(past_q) - 1)
     return build_table(future, past, gap, relative)
+
+def make_table_us(hpi, income, cpi, us_hpi, past_q=20, future_q=8, lag_years=2, start=START):
+    """Same table as make_table, but the benchmark of feature 3 is the national FHFA index (USSTHPI).
+
+    us_hpi: Series (quarter), deflated here by the same CPI as the states.
+    """
+    prices = real_prices(hpi, cpi, start=start)
+    past = past_change(prices, past_q)
+    future = future_change(prices, future_q)
+    known = real_income(known_income(income, prices.index, lag_years), cpi)
+    gap = price_minus_income(past, income_change(known, past_q))
+
+    us_real = (us_hpi.reindex(prices.index) / cpi.reindex(prices.index))
+    if us_real.isna().any():
+        raise ValueError("The national series does not cover every quarter.")
+    relative = relative_to_country(past, us_real / us_real.shift(past_q) - 1)
+    return build_table(future, past, gap, relative)

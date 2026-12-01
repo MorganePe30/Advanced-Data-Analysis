@@ -1,0 +1,16 @@
+window (years),check,value
+5,"corr(feature 3 with state average, feature 3 with USSTHPI)",0.9923
+5,"feature 3 alone, benchmark = state average, cycle1->cycle2",-0.0005
+5,"feature 3 alone, benchmark = state average, cycle2->cycle1",-0.0041
+5,"feature 3 alone, benchmark = USSTHPI, cycle1->cycle2",-0.001
+5,"feature 3 alone, benchmark = USSTHPI, cycle2->cycle1",-0.0016
+8,"corr(feature 3 with state average, feature 3 with USSTHPI)",0.9912
+8,"feature 3 alone, benchmark = state average, cycle1->cycle2",0.001
+8,"feature 3 alone, benchmark = state average, cycle2->cycle1",0.0018
+8,"feature 3 alone, benchmark = USSTHPI, cycle1->cycle2",0.0046
+8,"feature 3 alone, benchmark = USSTHPI, cycle2->cycle1",0.0058
+10,"corr(feature 3 with state average, feature 3 with USSTHPI)",0.9891
+10,"feature 3 alone, benchmark = state average, cycle1->cycle2",0.0004
+10,"feature 3 alone, benchmark = state average, cycle2->cycle1",0.004
+10,"feature 3 alone, benchmark = USSTHPI, cycle1->cycle2",0.0043
+10,"feature 3 alone, benchmark = USSTHPI, cycle2->cycle1",0.0077
