@@ -50,3 +50,18 @@ def block_ci_plot(block_ci, name, folder):
     axes[0].set_ylabel("Mean cross-state slope")
     fig.tight_layout()
     return save(fig, name, folder)
+
+def residual_scatter(res, name, folder, label_top=6):
+    """Mean residual of each state in cycle 1 (x) against cycle 2 (y). Labels the largest ones."""
+    fig, ax = plt.subplots(figsize=(5.2, 4.6))
+    ax.scatter(res["cycle1"], res["cycle2"], s=18)
+    ax.axhline(0, color="grey", linewidth=0.8)
+    ax.axvline(0, color="grey", linewidth=0.8)
+    size = (res["cycle1"] ** 2 + res["cycle2"] ** 2).sort_values(ascending=False)
+    for state in size.index[:label_top]:
+        ax.annotate(state, (res.loc[state, "cycle1"], res.loc[state, "cycle2"]),
+                    textcoords="offset points", xytext=(4, 4), fontsize=8)
+    ax.set_xlabel("Mean residual, cycle 1")
+    ax.set_ylabel("Mean residual, cycle 2")
+    fig.tight_layout()
+    return save(fig, name, folder)
