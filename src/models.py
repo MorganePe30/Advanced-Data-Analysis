@@ -118,3 +118,37 @@ def transfer_summary(table, cycles, feature="f1_past_change"):
         out[f"{a}->{b}"] = {"slope": model.coef_[0], "rmse_gain": rmse_naive - rmse_model,
                             "n_train": len(train), "n_test": len(test)}
     return out
+
+ALL_FEATURES = ["f1_past_change", "f2_price_minus_income", "f3_relative_to_country"]
+
+
+def split_cycles(table, cycles):
+    """Dictionary {cycle name: rows whose prediction date falls in that cycle}."""
+    return {name: table[(table["date"] >= a) & (table["date"] <= b)] for name, (a, b) in cycles.items()}
+
+
+def model_comparison(table, cycles):
+    """All models, fitted on one cycle and tested on the other, in both directions."""
+    parts = split_cycles(table, cycles)
+    names = list(parts)
+    rows = []
+    for a, b in [(names[0], names[1]), (names[1], names[0])]:
+        train, test = parts[a], parts[b]
+        direction = f"{a}->{b}"
+        y = test["target"]
+
+        rows.append({"direction": direction, "model": "naive (training-cycle mean)",
+                     **metrics(y, naive_prediction(train, test))})
+
+        linear = fit_linear(train, ["f1_past_change"])
+        rows.append({"direction": direction, "model": "linear, feature 1",
+                     **metrics(y, linear.predict(test[["f1_past_change"]].values))})
+
+        lasso = fit_lasso(train, ALL_FEATURES)
+        rows.append({"direction": direction, "model": "Lasso, 3 features",
+                     **metrics(y, predict_lasso(lasso, test, ALL_FEATURES))})
+
+        poly, degree, _ = fit_polynomial(train, "f1_past_change")
+        rows.append({"direction": direction, "model": f"polynomial (degree {degree}), feature 1",
+                     **metrics(y, poly.predict(test[["f1_past_change"]].values))})
+    return pd.DataFrame(rows)

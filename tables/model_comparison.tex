@@ -1,0 +1,14 @@
+\begin{tabular}{llrrrr}
+\toprule
+direction & model & rmse & mae & r2_oos & spearman \\
+\midrule
+cycle1->cycle2 & naive (training-cycle mean) & 0.108 & 0.085 & -0.419 & -- \\
+cycle1->cycle2 & linear, feature 1 & 0.110 & 0.086 & -0.488 & -0.215 \\
+cycle1->cycle2 & Lasso, 3 features & 0.111 & 0.091 & -0.508 & 0.126 \\
+cycle1->cycle2 & polynomial (degree 2), feature 1 & 0.115 & 0.090 & -0.614 & -0.136 \\
+cycle2->cycle1 & naive (training-cycle mean) & 0.109 & 0.079 & -0.402 & -- \\
+cycle2->cycle1 & linear, feature 1 & 0.111 & 0.079 & -0.448 & -0.141 \\
+cycle2->cycle1 & Lasso, 3 features & 0.114 & 0.081 & -0.527 & -0.200 \\
+cycle2->cycle1 & polynomial (degree 3), feature 1 & 0.114 & 0.082 & -0.515 & -0.141 \\
+\bottomrule
+\end{tabular}
