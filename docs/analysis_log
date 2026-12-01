@@ -1,0 +1,18 @@
+# Analysis log
+
+## Main specification (announced in the proposal, fixed before any model was run)
+Target: change in real prices over the next 8 quarters. Feature 1: change in real prices over the previous
+20 quarters. Cycles: prediction dates 1985-1996 and 2005-2012. Each model is fitted on one cycle and tested on the other.
+
+## Order of the work (2026-12-01)
+1. Baseline, Lasso (3 features), polynomial regression, bootstrap by state (notebook 03). Result: no model beats the naive prediction with a 5-year window.
+2. Nine pre-announced robustness variants (notebook 04), all reported.
+3. Rise window of 3 to 10 years. EXPLORATORY: decided after seeing the variants. Cycle 1 fixed to 1990-1996 for all windows so the sample does not change.
+4. Model comparison table, confidence intervals by state bootstrap (known limitation: they ignore overlap in time and the common national cycle, so they are probably too narrow) (notebook 06).
+5. State residuals for 5- and 8-year windows (notebook 06).
+6. Cross-sectional analysis (notebook 07). EXPLORATORY: added after reviewing the results above, because pooled regressions mix the national cycle with the differences between states.
+
+## Rules
+- Every specification run is reported, whatever its sign.
+- The 5-year pooled specification remains the main result. Steps 3 and 6 are exploratory.
+- Specifications examined so far: 4 models, 9 variants, 8 windows, each in two directions.
