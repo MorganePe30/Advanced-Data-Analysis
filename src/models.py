@@ -152,3 +152,17 @@ def model_comparison(table, cycles):
         rows.append({"direction": direction, "model": f"polynomial (degree {degree}), feature 1",
                      **metrics(y, poly.predict(test[["f1_past_change"]].values))})
     return pd.DataFrame(rows)
+
+def state_residuals(table, cycles, feature="f1_past_change"):
+    """Mean residual per state within each cycle (fit and residuals on the same cycle).
+
+    Residual = actual target minus the value predicted by the line.
+    Negative = the state fell more (or rose less) than the line predicts.
+    """
+    parts = split_cycles(table, cycles)
+    out = {}
+    for name, part in parts.items():
+        model = fit_linear(part, [feature])
+        resid = part["target"].values - model.predict(part[[feature]].values)
+        out[name] = pd.Series(resid, index=part["state"].values).groupby(level=0).mean()
+    return pd.DataFrame(out)
