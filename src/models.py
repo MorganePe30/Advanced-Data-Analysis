@@ -97,3 +97,24 @@ def fit_polynomial(train, feature, degrees=(1, 2, 3), n_splits=5):
     best = min(scores, key=scores.get)
     final = make_pipeline(StandardScaler(), PolynomialFeatures(best, include_bias=False), LinearRegression()).fit(X, y)
     return final, best, scores
+
+def _rmse(y_true, y_pred):
+    return float(np.sqrt(((np.asarray(y_true) - np.asarray(y_pred)) ** 2).mean()))
+
+
+def transfer_summary(table, cycles, feature="f1_past_change"):
+    """Fit a line on one cycle, test on the other, in both directions.
+
+    rmse_gain = RMSE of the naive prediction minus RMSE of the model (positive = the model is better).
+    """
+    parts = {name: table[(table["date"] >= a) & (table["date"] <= b)] for name, (a, b) in cycles.items()}
+    names = list(parts)
+    out = {}
+    for a, b in [(names[0], names[1]), (names[1], names[0])]:
+        train, test = parts[a], parts[b]
+        model = fit_linear(train, [feature])
+        rmse_model = _rmse(test["target"], model.predict(test[[feature]].values))
+        rmse_naive = _rmse(test["target"], np.full(len(test), train["target"].mean()))
+        out[f"{a}->{b}"] = {"slope": model.coef_[0], "rmse_gain": rmse_naive - rmse_model,
+                            "n_train": len(train), "n_test": len(test)}
+    return out

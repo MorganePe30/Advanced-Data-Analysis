@@ -66,3 +66,19 @@ def build_table(future, past, gap, relative):
     long = pd.concat({name: df.stack() for name, df in frames.items()}, axis=1)
     long.index.names = ["date", "state"]
     return long.dropna().reset_index()
+
+def make_table(hpi, income, cpi, past_q=20, future_q=8, real=True, lag_years=2,
+               drop_states=(), start=START):
+    """Build the (date, state) table for one specification of the project."""
+    cols = [c for c in hpi.columns if c not in set(drop_states)]
+    hpi, income = hpi[cols], income[cols]
+    prices = real_prices(hpi, cpi, start=start) if real else hpi.loc[start:]
+    past = past_change(prices, past_q)
+    future = future_change(prices, future_q)
+    known = known_income(income, prices.index, lag_years)
+    if real:
+        known = real_income(known, cpi)
+    gap = price_minus_income(past, income_change(known, past_q))
+    national = prices.mean(axis=1)
+    relative = relative_to_country(past, national / national.shift(past_q) - 1)
+    return build_table(future, past, gap, relative)
