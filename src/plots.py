@@ -35,3 +35,18 @@ def sweep_plot(sweep, column, ylabel, name, folder):
     ax.legend()
     fig.tight_layout()
     return save(fig, name, folder)
+
+def block_ci_plot(block_ci, name, folder):
+    """Mean cross-state slope by rise window with block-bootstrap intervals, one panel per cycle."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), sharey=True)
+    for ax, (cycle, group) in zip(axes, block_ci.groupby("cycle")):
+        x = group["window (years)"]
+        ax.plot(x, group["mean_slope"], marker="o")
+        ax.fill_between(x, group["ci_low"], group["ci_high"], alpha=0.25)
+        ax.axhline(0, color="grey", linewidth=0.8)
+        ax.axvline(5, color="black", linestyle=":", linewidth=0.8)
+        ax.set_title(cycle.replace("cycle", "Cycle "))
+        ax.set_xlabel("Rise window (years)")
+    axes[0].set_ylabel("Mean cross-state slope")
+    fig.tight_layout()
+    return save(fig, name, folder)
