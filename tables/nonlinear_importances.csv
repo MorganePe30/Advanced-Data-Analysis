@@ -1,7 +1,6 @@
 ,cycle1->cycle2,cycle1->cycle2,cycle1->cycle2,cycle2->cycle1,cycle2->cycle1,cycle2->cycle1
 ,decision tree,random forest,gradient boosting,decision tree,random forest,gradient boosting
-rise_3y,0.499,0.507,0.498,0.254,0.307,0.242
-rise_5y,0.0,0.007,0.007,0.0,0.015,0.025
-rise_8y,0.48,0.48,0.481,0.196,0.208,0.243
+rise_3y,0.499,0.507,0.496,0.254,0.307,0.242
+rise_5y,0.022,0.013,0.019,0.0,0.031,0.042
+rise_8y,0.48,0.48,0.483,0.196,0.208,0.243
 f2_price_minus_income,0.0,0.001,0.002,0.55,0.453,0.472
-f3_relative_to_country,0.022,0.006,0.012,0.0,0.016,0.018

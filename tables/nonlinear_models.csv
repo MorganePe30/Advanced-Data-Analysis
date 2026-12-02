@@ -1,7 +1,7 @@
 direction,model,best_params,rmse_naive,rmse_gain,r2_oos
-cycle1->cycle2,decision tree,"{'max_depth': 4, 'min_samples_leaf': 50}",0.06536600889140415,-0.0013724793233287486,-0.04243453770566097
+cycle1->cycle2,decision tree,"{'max_depth': 4, 'min_samples_leaf': 50}",0.06536600889140415,-0.0013724793233287486,-0.042434537705660746
 cycle1->cycle2,random forest,"{'max_depth': 5, 'min_samples_leaf': 50}",0.06536600889140415,0.0011147599615513315,0.03381740306609138
-cycle1->cycle2,gradient boosting,"{'learning_rate': 0.05, 'max_depth': 2, 'n_estimators': 50}",0.06536600889140415,0.0016050432231701217,0.04850648117243306
+cycle1->cycle2,gradient boosting,"{'learning_rate': 0.05, 'max_depth': 2, 'n_estimators': 50}",0.06536600889140415,0.0017261891423279996,0.05211872416621044
 cycle2->cycle1,decision tree,"{'max_depth': 3, 'min_samples_leaf': 200}",0.05517892961281263,-0.00022976543026674567,-0.008345352266635464
 cycle2->cycle1,random forest,"{'max_depth': 5, 'min_samples_leaf': 50}",0.05517892961281263,0.003282025718865794,0.11542154957844764
-cycle2->cycle1,gradient boosting,"{'learning_rate': 0.05, 'max_depth': 1, 'n_estimators': 150}",0.05517892961281263,0.0013962855970808125,0.04996904873182406
+cycle2->cycle1,gradient boosting,"{'learning_rate': 0.05, 'max_depth': 1, 'n_estimators': 150}",0.05517892961281263,0.0013962855970808055,0.04996904873182384
