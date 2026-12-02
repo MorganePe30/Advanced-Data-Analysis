@@ -50,3 +50,25 @@ def slope_by_group(table, labels, start, end, feature="f1_past_change"):
         rows.append({"group": g, "n_states": sub["state"].nunique(),
                      "mean_slope": float(np.mean(slopes)), "n_dates": len(slopes)})
     return pd.DataFrame(rows)
+
+def group_paths_plot(paths, labels, title, path=None):
+    """Mean path (base 100 at the first quarter) of each group, with the
+    min-max band of its states. Groups are shown by number only."""
+    import matplotlib.pyplot as plt
+    groups = sorted(labels.unique())
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    for g in groups:
+        members = labels.index[labels == g]
+        sub = paths.loc[paths.index.intersection(members)]
+        ax.fill_between(sub.columns, sub.min(), sub.max(), alpha=0.12)
+        ax.plot(sub.columns, sub.mean(), linewidth=2,
+                label=f"Group {g} ({len(sub)} states)")
+    ax.axhline(100, color="grey", linewidth=0.8, linestyle=":")
+    ax.set_xlabel("Quarter")
+    ax.set_ylabel("Real house price (base 100 at start)")
+    ax.set_title(title)
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    if path is not None:
+        fig.savefig(path, dpi=200)
+    return fig
