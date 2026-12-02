@@ -17,3 +17,7 @@ variant,direction,slope,rmse_gain,n_train,n_test
 5. nominal,cycle2->cycle1,-0.0685,-0.005,1632,2448
 6. without DC,cycle1->cycle2,0.032,-0.0026,2400,1600
 6. without DC,cycle2->cycle1,-0.0934,-0.0022,1600,2400
+7a. smoothed prices (4q),cycle1->cycle2,0.0435,-0.0028,2448,1632
+7a. smoothed prices (4q),cycle2->cycle1,-0.04,-0.0001,1632,2448
+7b. without 6 noisiest states,cycle1->cycle2,0.0294,-0.0024,2160,1440
+7b. without 6 noisiest states,cycle2->cycle1,-0.1012,-0.0026,1440,2160
