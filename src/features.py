@@ -1,4 +1,5 @@
 """Construction of the variables for the house-price cycles project."""
+import numpy as np
 import pandas as pd
 
 START = "1980-01-01"   # start of the sample (the beginning of the series is irregular)
@@ -99,9 +100,6 @@ def make_table_us(hpi, income, cpi, us_hpi, past_q=20, future_q=8, lag_years=2, 
         raise ValueError("The national series does not cover every quarter.")
     relative = relative_to_country(past, us_real / us_real.shift(past_q) - 1)
     return build_table(future, past, gap, relative)
-
-import numpy as np
-
 
 def max_drawdown_ahead(real, quarters=12):
     """Worst peak-to-trough change within the next `quarters` quarters, for each date and state.

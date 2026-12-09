@@ -1,8 +1,6 @@
 """Figures for the paper (all saved in figures/)."""
 import matplotlib.pyplot as plt
 
-FIGURES = None  # set by the notebook
-
 
 def save(fig, name, folder):
     folder.mkdir(parents=True, exist_ok=True)

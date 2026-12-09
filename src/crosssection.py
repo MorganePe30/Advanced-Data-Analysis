@@ -7,7 +7,12 @@ Here the target and the feature are measured relative to the cross-sectional mea
 """
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+from sklearn.linear_model import LassoCV
+from sklearn.model_selection import GridSearchCV, GroupKFold
+from sklearn.tree import DecisionTreeRegressor
 
+from . import features as feat
 from .models import split_cycles
 
 
@@ -103,6 +108,8 @@ def block_bootstrap_slope(part, feature="f1_past_change", block=8, n=2000, seed=
     low, high = np.percentile(draws, [2.5, 97.5])
     return {"mean_slope": float(slopes.mean()), "ci_low": float(low), "ci_high": float(high),
             "share_below_zero": float((draws < 0).mean())}
+
+
 def permutation_test_slope(part, feature="f1_past_change", n=2000, seed=0):
     """Shuffle the target across states within each date: what does chance give?
 
@@ -117,11 +124,6 @@ def permutation_test_slope(part, feature="f1_past_change", n=2000, seed=0):
         draws[i] = np.mean(vals)
     return {"observed": float(observed), "p_one_sided": float((draws <= observed).mean()),
             "perm_sd": float(draws.std())}
-
-from sklearn.linear_model import LassoCV
-from sklearn.model_selection import GroupKFold
-
-from . import features as feat
 
 
 def multi_window_table(hpi, income, cpi, windows=(3, 5, 8), future_q=8, start=feat.START):
@@ -169,10 +171,6 @@ def lasso_cross_section(table, cycles, features, n_splits=5, seed=0):
                      "r2_oos": float(1 - ((yt - pred) ** 2).sum() / (yt ** 2).sum())})
         coefs[f"{a}->{b}"] = dict(zip(features, model.coef_.round(4)))
     return pd.DataFrame(rows), pd.DataFrame(coefs)
-
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
-from sklearn.model_selection import GridSearchCV
-from sklearn.tree import DecisionTreeRegressor
 
 NONLINEAR = {
     "decision tree": (DecisionTreeRegressor(random_state=0),

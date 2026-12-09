@@ -1,7 +1,10 @@
 """Models and evaluation for the house-price cycles project."""
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LassoCV, LinearRegression
+from sklearn.model_selection import GroupKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
 CYCLES = {"cycle1": ("1985-01-01", "1996-12-31"),
           "cycle2": ("2005-01-01", "2012-12-31")}
@@ -14,7 +17,10 @@ def select_cycle(table, name):
 
 
 def metrics(y_true, y_pred):
-    """RMSE, MAE, out-of-sample R2 (can be negative) and rank correlation."""
+    """RMSE, MAE, out-of-sample R2 and rank correlation.
+
+    R2 is measured against the mean of y_true (the test cycle), so it can be negative.
+    """
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
     errors = y_true - y_pred
     ss_res = (errors ** 2).sum()
@@ -56,9 +62,6 @@ def bootstrap_states(train, test, features, n=500, seed=0):
         rows.append({"slope": model.coef_[0], "rmse_gain": rmse_naive - rmse_model})
     return pd.DataFrame(rows)
 
-from sklearn.linear_model import LassoCV, Lasso
-from sklearn.model_selection import GroupKFold
-
 
 def fit_lasso(train, features, n_splits=5, seed=0):
     """Lasso with the penalty chosen by cross-validation GROUPED BY STATE, on the training cycle only.
@@ -77,10 +80,6 @@ def fit_lasso(train, features, n_splits=5, seed=0):
 def predict_lasso(fitted, data, features):
     model, mean, std = fitted
     return model.predict((data[features].values - mean) / std)
-
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import PolynomialFeatures, StandardScaler
-from sklearn.model_selection import cross_val_score
 
 
 def fit_polynomial(train, feature, degrees=(1, 2, 3), n_splits=5):
