@@ -8,7 +8,7 @@ Target: change in real prices over the next 8 quarters. Feature 1: change in rea
 
 ## Order of the work
 1. Baseline, Lasso (3 features), polynomial regression, bootstrap by state (notebook 03). Result: no model beats the naive prediction with a 5-year window.
-2. Nine pre-announced robustness variants (notebook 04), all reported.
+2. Nine planned robustness variants (notebook 04), all reported.
 3. Rise window of 3 to 10 years. EXPLORATORY: decided after seeing the variants. Cycle 1 fixed to 1990-1996 for all windows so the sample does not change.
 4. Model comparison table, confidence intervals by state bootstrap (known limitation: they ignore overlap in time and the common national cycle, so they are probably too narrow) (notebook 05).
 5. State residuals for 5- and 8-year windows (notebook 05).

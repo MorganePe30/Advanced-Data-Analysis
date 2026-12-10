@@ -27,7 +27,7 @@ Each notebook also runs on its own, top to bottom on a fresh kernel, as long as 
 | `01_get_data` | Loads and checks the raw FRED files in `data/raw/` (set `REDOWNLOAD = True` to rebuild them from FRED) |
 | `02_build` | Builds the state-by-date table (real prices, features, target) in `data/processed/` |
 | `03_models` | Main pooled models and transfer between the two cycles |
-| `04_robustness` | Pre-announced variants, plus two exploratory measurement-noise variants |
+| `04_robustness` | Planned variants, plus two exploratory measurement-noise variants |
 | `05_report_tables` | Tables used in the paper |
 | `06_cross_section` | Relative (cross-state) analysis: per-date slopes, bootstrap, permutation test, Lasso |
 | `07_national_series` | Check of the equal-weight national series against the official USSTHPI |
