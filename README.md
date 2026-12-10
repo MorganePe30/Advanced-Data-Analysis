@@ -6,7 +6,7 @@ The project asks whether a rule learned from house-price booms in one US cycle (
 
 ## Data
 
-Quarterly FHFA house price index by state, annual BEA personal income by state, and the CPI, plus the national FHFA series (USSTHPI), all from FRED (https://fred.stlouisfed.org). Licence: FRED "Public Domain: Citation Requested". Raw files are in `data/raw/`; origin and download dates are in `docs/data_sources.md`.
+Quarterly FHFA house price index by state, annual BEA income per capita by state, and the CPI, plus the national FHFA series (USSTHPI), all from FRED (https://fred.stlouisfed.org). Licence: FRED "Public Domain: Citation Requested". Raw files are in `data/raw/`; origin and download dates are in `docs/data_sources.md`.
 
 ## How to run
 
@@ -24,7 +24,7 @@ Each notebook also runs on its own, top to bottom on a fresh kernel, as long as 
 
 | Notebook | What it does |
 |---|---|
-| `01_get_data` | Gets the raw FRED series into `data/raw/` |
+| `01_get_data` | Loads and checks the raw FRED files in `data/raw/` (set `REDOWNLOAD = True` to rebuild them from FRED) |
 | `02_build` | Builds the state-by-date table (real prices, features, target) in `data/processed/` |
 | `03_models` | Main pooled models and transfer between the two cycles |
 | `04_robustness` | Pre-announced variants, plus two exploratory measurement-noise variants |

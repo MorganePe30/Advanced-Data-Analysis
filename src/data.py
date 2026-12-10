@@ -50,17 +50,6 @@ def download_many(series_ids, workers=2):
     return pd.DataFrame(ok), failed
 
 
-def download_us_hpi():
-    """Download the national house price index (USSTHPI). Returns True if it worked."""
-    RAW.mkdir(parents=True, exist_ok=True)
-    us, failed = download_many(["USSTHPI"])
-    if failed:
-        print("Could not download:", failed)
-        return False
-    us.to_csv(RAW / "hpi_us.csv")
-    return True
-
-
 def download_all():
     """Rebuild every raw file from FRED. Nothing is written if a series fails."""
     RAW.mkdir(parents=True, exist_ok=True)

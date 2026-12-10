@@ -1,6 +1,7 @@
 # Code written with Claude (Anthropic, claude.ai); see the paper's appendix for what it was asked to produce.
 """Figures for the paper (all saved in figures/)."""
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 
 
 def save(fig, name, folder):
@@ -62,5 +63,7 @@ def residual_scatter(res, name, folder, label_top=6):
                     textcoords="offset points", xytext=(4, 4), fontsize=8)
     ax.set_xlabel("Mean residual, cycle 1")
     ax.set_ylabel("Mean residual, cycle 2")
+    ax.xaxis.set_major_locator(MultipleLocator(0.05))
+    ax.yaxis.set_major_locator(MultipleLocator(0.05))
     fig.tight_layout()
     return save(fig, name, folder)
