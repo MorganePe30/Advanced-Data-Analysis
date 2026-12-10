@@ -1,3 +1,4 @@
+# Code written with Claude (Anthropic, claude.ai); see the paper's appendix for what it was asked to produce.
 """Cross-sectional version of the analysis.
 
 Pooled regressions mix two sources of variation: the common national cycle (all states move together over time)

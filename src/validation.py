@@ -1,3 +1,4 @@
+# Code written with Claude (Anthropic, claude.ai); see the paper's appendix for what it was asked to produce.
 """Leave-one-state-out validation of the transfer between the two cycles.
 
 For each state s: the slope is estimated on the other states in the training

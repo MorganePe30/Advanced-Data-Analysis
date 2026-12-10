@@ -1,3 +1,4 @@
+# Code written with Claude (Anthropic, claude.ai); see the paper's appendix for what it was asked to produce.
 """Small neural network (multi-layer perceptron) on the same footing as the tree models.
 
 Same procedure as crosssection.nonlinear_cross_section: data measured relative

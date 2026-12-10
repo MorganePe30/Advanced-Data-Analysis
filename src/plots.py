@@ -1,3 +1,4 @@
+# Code written with Claude (Anthropic, claude.ai); see the paper's appendix for what it was asked to produce.
 """Figures for the paper (all saved in figures/)."""
 import matplotlib.pyplot as plt
 

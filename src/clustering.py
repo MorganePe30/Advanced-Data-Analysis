@@ -1,3 +1,4 @@
+# Code written with Claude (Anthropic, claude.ai); see the paper's appendix for what it was asked to produce.
 """Clustering of the states by the path of their real house prices."""
 import numpy as np
 import pandas as pd

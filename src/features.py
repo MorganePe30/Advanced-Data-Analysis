@@ -1,3 +1,4 @@
+# Code written with Claude (Anthropic, claude.ai); see the paper's appendix for what it was asked to produce.
 """Construction of the variables for the house-price cycles project."""
 import numpy as np
 import pandas as pd
