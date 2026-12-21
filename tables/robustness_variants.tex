@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Slope} & \multicolumn{2}{c}{RMSE gain} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Variant & $1\to2$ & $2\to1$ & $1\to2$ & $2\to1$ \\
+\midrule
+1. baseline & 0.031 & $-$0.088 & $-$0.0026 & $-$0.0018 \\
+2a. cycles 2 years earlier & 0.024 & 0.092 & +0.0001 & $-$0.0047 \\
+2b. cycles 2 years later & $-$0.016 & $-$0.255 & +0.0010 & $-$0.0258 \\
+3a. target 1 year & 0.043 & 0.006 & $-$0.0013 & +0.0001 \\
+3b. target 3 years & $-$0.025 & $-$0.230 & +0.0032 & $-$0.0037 \\
+4a. rise window 3 years & 0.215 & $-$0.013 & $-$0.0053 & $-$0.0008 \\
+4b. rise window 7 years & $-$0.068 & $-$0.105 & +0.0078 & +0.0072 \\
+5. nominal & 0.053 & $-$0.069 & $-$0.0024 & $-$0.0050 \\
+6. without DC & 0.032 & $-$0.093 & $-$0.0026 & $-$0.0022 \\
+7a. smoothed prices (4q) & 0.044 & $-$0.040 & $-$0.0028 & $-$0.0001 \\
+7b. without 6 noisiest states & 0.029 & $-$0.101 & $-$0.0024 & $-$0.0026 \\
+\bottomrule
+\end{tabular}
