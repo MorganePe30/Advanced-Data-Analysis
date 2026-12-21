@@ -67,3 +67,18 @@ def residual_scatter(res, name, folder, label_top=6):
     ax.yaxis.set_major_locator(MultipleLocator(0.05))
     fig.tight_layout()
     return save(fig, name, folder)
+
+def per_date_slope_plot(per_date, name, folder):
+    """Cross-state slope of the target on the past rise, one value per prediction date (5- and 10-year windows)."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), sharey=True)
+    for ax, (cycle, group) in zip(axes, per_date.groupby("cycle")):
+        for years, g in group.groupby("window (years)"):
+            if years in (5, 10):
+                ax.plot(g["date"], g["slope"], marker="o", markersize=3, label=f"{years}-year window")
+        ax.axhline(0, color="grey", linewidth=0.8)
+        ax.set_title(cycle.replace("cycle", "Cycle "))
+        ax.set_xlabel("Prediction date")
+    axes[0].set_ylabel("Cross-state slope at that date")
+    axes[0].legend()
+    fig.tight_layout()
+    return save(fig, name, folder)

@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{RMSE gain} & \multicolumn{2}{c}{Out-of-sample $R^2$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & $1\to2$ & $2\to1$ & $1\to2$ & $2\to1$ \\
+\midrule
+Line, 8-year rise & +0.0042 & +0.0057 & 0.125 & 0.195 \\
+Line, 10-year rise & +0.0034 & +0.0089 & 0.101 & 0.297 \\
+Lasso, 5-year rise & +0.0000 & $-$0.0039 & 0.000 & $-$0.146 \\
+Lasso, 3-, 5- and 8-year rises & +0.0018 & +0.0046 & 0.055 & 0.161 \\
+Lasso, 5-year rise and price-income gap & $-$0.0096 & $-$0.0099 & $-$0.314 & $-$0.393 \\
+Lasso, four features & +0.0019 & +0.0009 & 0.056 & 0.031 \\
+Decision tree & $-$0.0014 & $-$0.0002 & $-$0.042 & $-$0.008 \\
+Random forest & +0.0011 & +0.0033 & 0.034 & 0.115 \\
+Gradient boosting & +0.0017 & +0.0014 & 0.052 & 0.050 \\
+Neural network & +0.0004 & +0.0009 & 0.013 & 0.031 \\
+\bottomrule
+\end{tabular}
