@@ -41,7 +41,26 @@ Each notebook also runs on its own, top to bottom on a fresh kernel, as long as 
 | `10_clustering` | k-means and Ward clustering of price paths (descriptive); figures 6-7 |
 | `11_leave_one_state_out` | Leave-one-state-out transfer |
 | `12_neural_network` | Small neural network (MLP) |
-| `13_figures` | Figures 1-5 and 8 |
+| `13_figures` | Figure files `fig1` to `fig5` and `fig8`, and the LaTeX tables B1, B3 and B4 |
+
+## Figures and tables of the paper
+
+File names `fig1` to `fig8` follow the order in which the figures were produced, not the numbering of the paper. Each table is a `.tex` file in `tables/`, next to a CSV file of the same name.
+
+| In the paper | File | Notebook |
+|---|---|---|
+| Figure 1 | `figures/fig1_nominal_vs_real.png` | 13 |
+| Figure 2 | `figures/fig2_slope_by_window.png` (left), `figures/fig3_gain_by_window.png` (right) | 13 |
+| Figure 3 | `figures/fig8_per_date_slopes.png` | 13 |
+| Figure B1 | `figures/fig4_block_ci_by_window.png` | 13 |
+| Figure B2 | `figures/fig5_state_residuals_8y.png` | 13 |
+| Figure B3 | `figures/fig6_groups_cycle1.png`, `figures/fig7_groups_cycle2.png` | 10 |
+| Table 1 | `tables/target_by_period.tex` | 05 |
+| Table 2 | `tables/model_comparison.tex` | 05 |
+| Table B1 | `tables/robustness_variants.tex` | 13 |
+| Table B2 | `tables/window_sweep_ci.tex` | 05 |
+| Table B3 | `tables/relative_models.tex` | 13 |
+| Table B4 | `tables/per_date_summary.tex` | 13 |
 
 ## Code and outputs
 
