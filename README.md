@@ -2,6 +2,11 @@
 
 Individual semester project, Advanced Data Analytics (UNIL HEC), Morgane Perrot.
 
+## Paper and video
+
+- Paper (PDF): `paper/Advanced_Data_Analysis.pdf`
+- Video presentation (YouTube, unlisted): https://youtu.be/o81wURrkMos
+
 The project asks whether a rule learned from house-price booms in one US cycle (1985-1996 or 2005-2012) transfers to the other cycle, using quarterly data for the 50 states and DC. All results are reported, including the negative ones; variants run after seeing results are flagged as exploratory (see `docs/analysis_log.md`).
 
 ## Data
@@ -36,7 +41,7 @@ Each notebook also runs on its own, top to bottom on a fresh kernel, as long as 
 | `10_clustering` | k-means and Ward clustering of price paths (descriptive); figures 6-7 |
 | `11_leave_one_state_out` | Leave-one-state-out transfer |
 | `12_neural_network` | Small neural network (MLP) |
-| `13_figures` | Figures 1-5 |
+| `13_figures` | Figures 1-5 and 8 |
 
 ## Code and outputs
 
