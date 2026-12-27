@@ -7,7 +7,7 @@ Individual semester project, Advanced Data Analytics (UNIL HEC), Morgane Perrot.
 - Paper (PDF): `paper/Advanced_Data_Analysis.pdf`
 - Video presentation (YouTube, unlisted): https://youtu.be/o81wURrkMos
 
-The project asks whether a rule learned from house-price booms in one US cycle (1985-1996 or 2005-2012) transfers to the other cycle, using quarterly data for the 50 states and DC. All results are reported, including the negative ones; variants run after seeing results are flagged as exploratory (see `docs/analysis_log.md`).
+The project asks whether a rule learned from house-price booms in one US cycle (1985-1996 or 2005-2012) transfers to the other cycle, using quarterly data for the 50 states and DC. All results are reported, including the negative ones; variants run after seeing results are flagged as exploratory.
 
 ## Data
 
@@ -47,5 +47,4 @@ Each notebook also runs on its own, top to bottom on a fresh kernel, as long as 
 
 - `src/`: shared code used by the notebooks (`data.py`, `features.py`, `models.py`, `validation.py`, `crosssection.py`, `clustering.py`, `neural.py`, `plots.py`)
 - `tables/`: all result tables (CSV); `figures/`: all figures (PNG)
-- `docs/analysis_log.md`: order of the work and which steps are exploratory
 - `requirements.txt`: pinned package versions
